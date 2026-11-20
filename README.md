@@ -67,6 +67,17 @@ State codes source: [Google DSPL states.csv](https://developers.google.com/publi
 - Hard bounces with a phone not on DNC go to an `EMAIL-<month>` tele-calling list; staff choose the callers.
 - **GOPS file from CRY India** (quarterly or half-yearly, donors whose country is USA): upload the Excel; each row is matched by CRY India donor ID → email → phone → name + ZIP (possible match, staff decide). Existing donors only get the GOPS flag and CRY India ID (nothing overwritten); **only missing donors are added**, source GOPS · CRY India, with ZeroBounce and Smarty checks. No gifts are created. Each upload is a GOPS file record linked to its rows.
 
+## Event Espresso and Charitable (WF-17)
+
+Campaigns, registrations and donations from the events website, matched to Stripe or PayPal before anything posts to QuickBooks Online. Events move to Stripe with the new website in H1 2027; until then the same rules run on the Auth.net Events account. Full spec: `docs/wf17-event-espresso-charitable.md`.
+
+- **Campaigns:** a new Event Espresso event or Charitable campaign arrives as a draft Campaign Master record (EVT_ID or Charitable campaign ID linked). The back office sets its category and Action Center, which fixes the QBO class; website edits never change the CRM code, class or account.
+- **Gifts:** Event Espresso sends REG_ID, EVT_ID, STS_ID, TKT_ID and ticket name, TXN_ID, registrant, amount paid, sponsorship flag, gateway transaction ID and the add-on donation line item (WordPress hook + daily pull). Charitable Pro sends donations through Automation Connect webhooks.
+- **Match:** gateway transaction ID + amount against Stripe or PayPal; one QBO deposit per Stripe payout, approved by the accountant.
+- **Mismatches:** the gateway wins. Paid at the gateway but failed in Event Espresso → the CRM approves the registration through the Event Espresso REST API, and the confirmation email goes only after reconciling. Pending in Charitable → task for the back office. No charge or amounts differ → exception queue.
+- **Refunds:** started in the CRM and approved by the accountant → refund through the Stripe/PayPal API → Charitable updates itself from the gateway → the CRM updates Event Espresso → negative line in the payout deposit (journal entry if the month is locked).
+- **Open with Charitable:** campaign-created trigger; campaign ID and sponsorship flag in the donation webhook.
+
 ## Check deposit (screen 11, WF-9)
 
 - The accountant collects checks every Tuesday, scans them and uploads the PDF; the CRM reads each check and suggests donor, campaign, QB account and class.
