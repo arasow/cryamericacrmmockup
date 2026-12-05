@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New pledge</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#1A1A1A}
+.in{height:42px;box-sizing:border-box;border:1px solid #C9C6BD;border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:15px;background:#FFFFFF;color:#1A1A1A;width:100%}
+.ro{background:#F1EFE8;color:#4A4A4A;border-style:dashed}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.req{color:#B3124F}
+.tg{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid #EEEBE3}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Pledges › New pledge</span></div>
+<div style="display: flex; gap: 10px; align-items: center"><a href="PL-Track.dc.html" style="font-size: 14px">All pledges</a><button type="button" style="min-height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">Import from Givebutter</button></div>
+</header>
+<main style="max-width: 760px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box">
+<form style="background: #FFFFFF; border: 1px solid #E4E1D8; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<h1 style="margin: 0; font-size: 24px">New pledge</h1>
+<div style="display: flex; flex-direction: column; gap: 6px; position: relative">
+<label class="lb" for="contact">Contact <span class="req">*</span></label>
+<input id="contact" class="in" type="search" placeholder="Search by email, mobile, full, first or last name" value="{{q}}" onInput="{{search}}">
+<sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+<div role="listbox" aria-label="Matching donors" style="border: 1px solid #E4E1D8; border-radius: 8px; overflow: hidden">
+<sc-for list="{{hits}}" as="h" hint-placeholder-count="2">
+<button type="button" onClick="{{h.pick}}" style="width: 100%; min-height: 48px; text-align: left; padding: 8px 12px; border: 0; border-bottom: 1px solid #EEEBE3; background: {{h.bg}}; font: inherit; font-size: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 2px"><b>{{h.name}} · {{h.code}}</b><span class="hint">{{h.email}} · {{h.mobile}} · {{h.city}} · {{h.am}}</span></button>
+</sc-for>
+<button type="button" style="width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 0; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ Create new donor</button>
+</div>
+</sc-if>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px"><input type="checkbox" style="width: 20px; height: 20px; margin: 0"><span><b>Send email to the contact immediately</b><br><span class="hint">The pledge confirmation goes out as soon as it is saved.</span></span></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label class="lb">Pledge type<select class="in" onChange="{{setType}}"><option value="Donation">Donation</option><option value="Matching">Matching</option></select></label>
+<label class="lb">Pledge amount <span class="req">*</span><input class="in {{amtClass}}" type="text" value="{{amount}}" readonly="{{matching}}"><span class="hint">{{amtHint}}</span></label>
+</div>
+<sc-if value="{{matching}}" hint-placeholder-val="{{ false }}">
+<fieldset style="border: 1px solid #E0C400; background: #FFF6CC; border-radius: 10px; margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<legend style="font-size: 14px; font-weight: 700; padding: 0 6px">Matching</legend>
+<label class="lb">Corporate donor <span class="req">*</span><select class="in"><option>Northwind Corp · US-2015-004210</option><option>Contoso Ltd · US-2016-005512</option><option>Fabrikam Inc · US-2018-006631</option></select></label>
+<label class="lb">Donor amount<input class="in" type="number" value="{{donorAmt}}" onInput="{{setDonor}}"></label>
+<label class="lb">Match amount<input class="in" type="number" value="{{matchAmt}}" onInput="{{setMatch}}"></label>
+<button type="button" onClick="{{oneToOne}}" style="align-self: end; min-height: 42px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">Match 1:1</button>
+</fieldset>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label class="lb">Pledged on<input class="in" type="date" value="2026-11-14"><span class="hint">Gala night for gala pledges</span></label>
+<label class="lb">Installment frequency<select class="in" onChange="{{setFreq}}"><option>One-time</option><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select></label>
+<label class="lb">Intended fulfillment date <span class="req">*</span><input class="in" type="date" value="2027-03-31"></label>
+<label class="lb">Account Manager <span class="req">*</span><select class="in"><option>Anita S. (donor's account manager)</option><option>Vikram R.</option><option>Leena P.</option></select><span class="hint">Employees with the Fund-raiser role</span></label>
+</div>
+<sc-if value="{{hasSched}}" hint-placeholder-val="{{ false }}">
+<div style="border: 1px solid #E4E1D8; border-radius: 8px; padding: 12px 14px; font-size: 14px"><b>Installments:</b> {{sched}}</div>
+</sc-if>
+<label class="lb">Associated campaign <span class="req">*</span><select class="in"><option>0311 Bay Area Gala 2026</option><option>0420 New York Gala 2026</option><option>0412 TC Year-end 2026</option></select><span class="hint">From the CRM Campaign Master</span></label>
+<label class="lb">Memo<textarea class="in" style="height: 96px; padding: 10px 12px; resize: vertical" placeholder="Include a personalized message to your donor"></textarea><span class="hint">0/600 characters</span></label>
+<label class="lb">Internal note<textarea class="in" style="height: 96px; padding: 10px 12px; resize: vertical" placeholder="Add a note for internal use."></textarea><span class="hint">0/600 characters</span></label>
+<div>
+<label class="tg"><span><b style="font-size: 15px">Send automatic reminders</b><br><span class="hint" style="font-size: 13px">The pledgee gets a reminder 48 hours before each due date.</span></span><input type="checkbox" checked style="width: 22px; height: 22px"></label>
+<label class="tg"><span><b style="font-size: 15px">Count payments toward this campaign</b><br><span class="hint" style="font-size: 13px">Payments add to the campaign's raised total. Turn off for money that shouldn't count as a gift.</span></span><input type="checkbox" checked style="width: 22px; height: 22px"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid #EEEBE3; padding-top: 16px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer">Cancel</button>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; cursor: pointer">Save and add another</button>
+<a href="PL-Track.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; background: #FFD806; color: #1A1A1A; font-size: 15px; font-weight: 700; text-decoration: none">Save</a>
+</div>
+</div>
+</form>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: 'iyer', picked: 'US-2018-003377', type: 'Donation', amt: 10000, donorAmt: 5000, matchAmt: 5000, freq: 'One-time' }; }
+  renderVals() {
+    const donors = [
+      { code: 'US-2018-003377', name: 'Meera Iyer', email: 'meera.iyer@example.com', mobile: '(425) 555-0142', city: 'Redmond, WA', am: 'AM: Anita S.' },
+      { code: 'US-2022-007102', name: 'Meera S. Iyer', email: 'msiyer@example.net', mobile: '(206) 555-0177', city: 'Seattle, WA', am: 'AM: Vikram R.' },
+      { code: 'US-2016-002871', name: 'Rohan Mehta', email: 'rohan.m@example.org', mobile: '(718) 555-0109', city: 'Brooklyn, NY', am: 'AM: Leena P.' }
+    ];
+    const q = (this.state.q || '').toLowerCase().replace(/[^a-z0-9@.]/g, '');
+    const hits = q ? donors.filter((d) => (d.name + d.email + d.mobile + d.code).toLowerCase().replace(/[^a-z0-9@.]/g, '').includes(q)) : [];
+    const matching = this.state.type === 'Matching';
+    const d = +this.state.donorAmt || 0, m = +this.state.matchAmt || 0;
+    const total = matching ? d + m : +this.state.amt || 0;
+    const f = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const n = { Monthly: 4, Quarterly: 2, Yearly: 1 }[this.state.freq];
+    return {
+      q: this.state.q, showList: hits.length > 0 || q.length > 0,
+      hits: hits.map((h) => ({ ...h, bg: h.code === this.state.picked ? '#FFF6CC' : '#FFFFFF', pick: () => this.setState({ picked: h.code, q: h.name }) })),
+      matching, amtClass: matching ? 'ro' : '', amount: f(total),
+      amtHint: matching ? 'Donor ' + f(d) + ' + Match ' + f(m) : 'What the donor promises',
+      donorAmt: this.state.donorAmt, matchAmt: this.state.matchAmt,
+      hasSched: !!n, sched: n ? n + ' × ' + f(total / n) + ' (' + this.state.freq.toLowerCase() + '), last on the fulfillment date' : '',
+      search: (e) => this.setState({ q: e.target.value }),
+      setType: (e) => this.setState({ type: e.target.value }),
+      setDonor: (e) => this.setState({ donorAmt: e.target.value }), setMatch: (e) => this.setState({ matchAmt: e.target.value }),
+      oneToOne: () => this.setState({ matchAmt: this.state.donorAmt }),
+      setFreq: (e) => this.setState({ freq: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>
