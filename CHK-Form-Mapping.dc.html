@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check Deposit — Back office mapping</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#1A1A1A}
+.in{height:40px;box-sizing:border-box;border:1px solid #C9C6BD;border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:15px;background:#FFFFFF;color:#1A1A1A}
+.ro{background:#F1EFE8;color:#4A4A4A;border-style:dashed}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid #EEEBE3}
+.td{padding:10px 8px;border-bottom:1px solid #EEEBE3;font-size:14px;text-align:left}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A; display: flex; flex-direction: column">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Check Deposit › Check 7302</span></div>
+<span style="font-size: 14px">Signed in as Back Office</span>
+</header>
+<main style="max-width: 1180px; width: 100%; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">Map check 7302 and create the donation</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #FFF6CC; border: 1px solid #E0C400">Status: {{statusLabel}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li style="padding: 6px 12px; border-radius: 999px; border: 1px solid #C9C6BD">1 Accountant entry ✓</li>
+<li style="padding: 6px 12px; border-radius: 999px; background: {{s2bg}}; color: {{s2fg}}; border: 1px solid #1A1A1A">2 Back office mapping</li>
+<li style="padding: 6px 12px; border-radius: 999px; background: {{s3bg}}; color: {{s3fg}}; border: 1px solid #C9C6BD">3 Bank credit date</li>
+<li style="padding: 6px 12px; border-radius: 999px; border: 1px solid #C9C6BD">4 Posted to QBO</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<aside style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border-radius: 12px; border: 1px solid #E4E1D8; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">From the accountant (read-only)</h2>
+<div role="img" aria-label="Check image, account and routing numbers masked" style="height: 150px; border-radius: 8px; background: #FBFAF6; border: 1px solid #E4E1D8; display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box; font-size: 13px; color: #4A4A4A">
+<div style="display: flex; justify-content: space-between"><span>R. MOORE · NJ</span><span>No. 7302</span></div>
+<div style="display: flex; justify-content: space-between"><span>Pay to CRY America</span><span style="font-weight: 700">$500.00</span></div>
+<span style="letter-spacing: 2px">⑆ ••••••••• ⑆ •••••4101 ⑈</span>
+</div>
+<div>
+<div class="kv"><span>Collected</span><b>12/01/2026</b></div>
+<div class="kv"><span>Check Date</span><b>11/24/2026</b></div>
+<div class="kv"><span>Amount</span><b>$500.00</b></div>
+<div class="kv"><span>Donor as written</span><b>Rachel Moore, NJ</b></div>
+<div class="kv"><span>Deposited into</span><b>Bank of America ···4101</b></div>
+<div class="kv"><span>Payment type</span><b>Check – Bank of America</b></div>
+</div>
+<span class="hint">Attachments: check_7302.jpg · donation_form_7302.pdf</span>
+</aside>
+<section style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 12px; border: 1px solid #E4E1D8; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 17px">Back office mapping</h2>
+<label class="lb">Donor Code<input class="in" type="search" value="Rachel Moore"></label>
+<div style="border: 1px solid #E4E1D8; border-radius: 8px; overflow: hidden; margin-top: -8px">
+<button type="button" style="width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 0; background: #FFF6CC; font: inherit; font-size: 14px; cursor: pointer">✓ <b>900417</b> · Rachel Moore · Hoboken, NJ · 2 open pledges</button>
+<button type="button" style="width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 0; border-top: 1px solid #EEEBE3; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer"><b>900882</b> · Rachel A. Moore · Austin, TX</button>
+<button type="button" style="width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 0; border-top: 1px solid #EEEBE3; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ New donor</button>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 14px">
+<legend style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Against Pledge <span class="hint">(set to Yes: this donor has open pledges)</span></legend>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><input type="radio" name="ap" checked="{{ap}}" onChange="{{apYes}}">Yes</label>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><input type="radio" name="ap" checked="{{noAp}}" onChange="{{apNo}}">No</label>
+</fieldset>
+<sc-if value="{{ap}}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto; border: 1px solid #E4E1D8; border-radius: 8px">
+<table style="width: 100%; border-collapse: collapse; min-width: 620px">
+<thead><tr style="background: #FFF6CC"><th class="td">Pay</th><th class="td">Pledge</th><th class="td">Campaign · Cause</th><th class="td">Balance</th><th class="td">Amount from this check</th></tr></thead>
+<tbody>
+<tr><td class="td"><input type="checkbox" checked aria-label="Pay PL-2026-0041"></td><td class="td">PL-2026-0041<br><span class="hint">Due 12/31/2026</span></td><td class="td">Gala 2026 · Education</td><td class="td">$500.00</td><td class="td"><input class="in" style="width: 120px" type="text" value="$200.00" aria-label="Amount for PL-2026-0041"></td></tr>
+<tr><td class="td"><input type="checkbox" checked aria-label="Pay PL-2026-0057"></td><td class="td">PL-2026-0057<br><span class="hint">Due 01/15/2027</span></td><td class="td">Bike4CRY 2026 · Health</td><td class="td">$300.00</td><td class="td"><input class="in" style="width: 120px" type="text" value="$300.00" aria-label="Amount for PL-2026-0057"></td></tr>
+</tbody>
+</table>
+<div style="padding: 10px 12px; font-size: 14px; background: #FBFAF6; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span>Allocated <b>$500.00</b> of $500.00</span><span class="hint">Campaign and Cause come from each pledge · one donation per pledge</span></div>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<sc-if value="{{noAp}}" hint-placeholder-val="{{ false }}">
+<label class="lb">Campaign<select class="in"><option>Year-end Appeal 2026</option><option>Gala 2026</option></select></label>
+</sc-if>
+<sc-if value="{{noAp}}" hint-placeholder-val="{{ false }}">
+<label class="lb">Cause<select class="in"><option>Education</option><option>Health</option></select></label>
+</sc-if>
+<label class="lb">QBO Class<select class="in"><option>Fundraising › Events › Gala</option><option>Fundraising › Individual › Appeals</option></select></label>
+<label class="lb">QBO Account Name<select class="in"><option>4010 Individual Donations</option><option>4020 Event Income</option></select></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px">
+<span style="font-size: 14px">{{createdNote}}</span>
+<button type="button" onClick="{{create}}" disabled="{{created}}" style="min-height: 44px; padding: 0 24px; border-radius: 8px; border: 0; background: {{btnBg}}; color: #1A1A1A; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Create Donation Transaction</button>
+</div>
+</section>
+</div>
+<section style="background: #FFFFFF; border-radius: 12px; border: 1px solid #E4E1D8; padding: 22px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px; opacity: {{s3op}}">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 17px">3 · Accountant: Bank Credit Date</h2>
+<span class="hint">Opens after the donation is created. Same day as the Check Date (11/24/2026) or later; not in the future.</span>
+</div>
+<label class="lb" style="flex: 0 1 220px">Bank Credit Date<input class="in" type="date" disabled="{{notCreated}}" value="2026-12-03"></label>
+<button type="button" disabled="{{notCreated}}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Save and mark Bank Credited</button>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ap: true, created: false }; }
+  renderVals() {
+    const { ap, created } = this.state;
+    return {
+      ap, noAp: !ap, created, notCreated: !created,
+      statusLabel: created ? 'Donation Created' : 'Pending Back Office',
+      createdNote: created ? 'Created 2026-000123 and 2026-000124 · pledges updated' : 'Needs donor, pledge split or campaign and cause, QBO class and account',
+      btnBg: created ? '#E4E1D8' : '#FFD806',
+      s2bg: created ? '#FFFFFF' : '#1A1A1A', s2fg: created ? '#1A1A1A' : '#FFFFFF',
+      s3bg: created ? '#1A1A1A' : '#FFFFFF', s3fg: created ? '#FFFFFF' : '#1A1A1A',
+      s3op: created ? '1' : '0.6',
+      apYes: () => this.setState({ ap: true }),
+      apNo: () => this.setState({ ap: false }),
+      create: () => this.setState({ created: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

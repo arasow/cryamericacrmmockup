@@ -78,6 +78,16 @@ Campaigns, registrations and donations from the events website, matched to Strip
 - **Refunds:** started in the CRM and approved by the accountant → refund through the Stripe/PayPal API → Charitable updates itself from the gateway → the CRM updates Event Espresso → negative line in the payout deposit (journal entry if the month is locked).
 - **Open with Charitable:** campaign-created trigger; campaign ID and sponsorship flag in the donation webhook.
 
+## Developer specs: check deposit form, platform disbursements, stock donations
+
+Written specs for the Zoho Catalyst developer, each with clickable screens (all dummy data):
+
+- **Check Deposit Form** — [spec](docs/check-deposit-form-spec.md) · screens C1 [Accountant entry](CHK-Form-Entry.dc.html), C2 [Back office mapping and bank credit](CHK-Form-Mapping.dc.html). Three stages (Accountant, Back Office, Accountant), rejection rules, stale checks (UCC §4-404, Void After days), deposited bank sets the payment type, pledge split across several pledges, Bank Credit Date on or after the Check Date.
+- **Platform Disbursements (fiduciaries)** — [spec](docs/platform-disbursements-spec.md) · screens PD1–PD4 ([entry](PD-Entry.dc.html), [CRM file and tally](PD-File.dc.html), [manual donor identification](PD-Match.dc.html), [create donations and QBO](PD-Create.dc.html)). Platform, Grantor and Corporate Company masters; 21-column CRM file uploaded by the Back Office; tally Donation + Match − fees = Sent Amount (under $1.00 approved by the Accountant with a reason); donor matching rules; matches credited to the company with a relationship line; pledge knock-off; tele-calling credit only when the first call is on or before the gift; default cause CCF and Platform Posting Rules for the QBO account; no receipts or thank-yous to matching companies.
+- **Stock Donations** — [spec](docs/stock-donations-spec.md) · screens S1 [Accountant: form, sale, bank](SD-Entry.dc.html), S2 [Back office, stock receipt, QBO](SD-Mapping.dc.html). Qty × rate per share = amount donated; credited only after the proceeds reach the bank; gala pledge knock-off; stock receipt in CRY America's current format with the line "Please consult your advisor about how the tax rules apply to your contribution."
+
+No real donor, platform report, stock form or receipt is stored in this repository.
+
 ## Check deposit (screen 11, WF-9)
 
 - The accountant collects checks every Tuesday, scans them and uploads the PDF; the CRM reads each check and suggests donor, campaign, QB account and class.

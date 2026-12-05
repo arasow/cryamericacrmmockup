@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform disbursement — create donations, bank and QBO</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.card{background:#FFFFFF;border-radius:12px;border:1px solid #E4E1D8;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #C9C6BD}
+.td{padding:9px 8px;border-bottom:1px solid #EEEBE3;font-size:13px;text-align:left;vertical-align:top}
+.in{height:40px;box-sizing:border-box;border:1px solid #C9C6BD;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;background:#FFFFFF;color:#1A1A1A}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Platform Disbursements › Benevity 1AB2C3D4E5 › Create</span></div>
+<span style="font-size: 14px">Back Office, then Accountant</span>
+</header>
+<main style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">Create donations · 6 rows, $3,425.00 gross</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #FFF6CC; border: 1px solid #E0C400">Status: {{status}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li class="pill">1 Disbursement ✓</li>
+<li class="pill">2–3 CRM file and tally ✓</li>
+<li class="pill">4 Match donors ✓</li>
+<li class="pill" style="background: {{s5bg}}; color: {{s5fg}}; border-color: #1A1A1A">5 Create donations</li>
+<li class="pill" style="background: {{s6bg}}; color: {{s6fg}}">6–7 Bank and QBO</li>
+</ol>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">What will be created</h2>
+<div style="overflow-x: auto; border: 1px solid #E4E1D8; border-radius: 8px">
+<table style="width: 100%; border-collapse: collapse; min-width: 980px">
+<thead><tr style="background: #FFF6CC"><th class="td">Row</th><th class="td">Donor gift</th><th class="td">Matching gift (to company)</th><th class="td">Pledge knock-off</th><th class="td">Tele-calling credit</th></tr></thead>
+<tbody>
+<tr><td class="td">Priya Nair</td><td class="td">$250.00 → US-2019-001234</td><td class="td">$250.00 → Northwind Corp US-2015-004210</td><td class="td">—</td><td class="td">Not a tele-calling campaign</td></tr>
+<tr><td class="td">Daniel Brooks</td><td class="td">$500.00 → US-2017-000876</td><td class="td">$500.00 → Contoso Ltd US-2016-005512</td><td class="td">—</td><td class="td" style="color: #1F4D1A"><b>Credited</b> to tele-caller Anita S.: first call 11/02 ≤ gift 11/10</td></tr>
+<tr><td class="td">Anonymous</td><td class="td">$100.00 → US-2009-000777</td><td class="td">$100.00 → Northwind Corp US-2015-004210</td><td class="td">—</td><td class="td">Anonymous: never credited</td></tr>
+<tr><td class="td">Meera Iyer</td><td class="td">$1,000.00 → US-2018-003377</td><td class="td">$500.00 → Fabrikam Inc US-2018-006631</td><td class="td"><label style="display: flex; gap: 8px; align-items: flex-start"><input type="checkbox" checked style="width: 18px; height: 18px">Donor: PL-2026-0088 gala, $1,000 → Fulfilled</label><label style="display: flex; gap: 8px; align-items: flex-start; margin-top: 6px"><input type="checkbox" checked style="width: 18px; height: 18px">Company: PL-2026-0090 match, $500 of $2,000 → Partly Paid</label></td><td class="td">Not a tele-calling campaign</td></tr>
+<tr><td class="td">Arjun Rao</td><td class="td">$150.00 → US-2020-004455</td><td class="td">—</td><td class="td">—</td><td class="td" style="color: #8A4A10"><b>Not credited:</b> first call 11/20 is after gift 11/12</td></tr>
+<tr><td class="td">Sara Kim</td><td class="td">—</td><td class="td">$75.00 → Contoso Ltd US-2016-005512</td><td class="td">—</td><td class="td">Not a tele-calling campaign</td></tr>
+</tbody>
+</table>
+</div>
+<p class="hint" style="margin: 0">Cause on every gift: CCF – Contribute to Child Future (default for platform gifts). Thank-you only, no tax receipt (Benevity is a fiduciary): 4 donors by email. Anonymous skipped. No receipt or thank-you to matching companies.</p>
+</section>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">Relationship recorded · Priya Nair › Companies</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 10px; border: 1px solid #E4E1D8; background: #FBFAF6">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="1.6" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"></rect><path d="M14 9h6v12h-6M7 7h1M10 7h1M7 11h1M10 11h1M7 15h1M10 15h1"></path></svg>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 15px">Northwind Corp · US-2015-004210</b><span class="hint">Employer · matches through Benevity</span></div>
+<div style="flex: 2 1 360px; font-size: 14px">Matched <b>$250.00</b> of the donation on <b>11/08/2026</b> · campaign <b>0243 Employee Giving</b></div>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; align-items: center">
+<span style="font-size: 14px">{{createdNote}}</span>
+<button type="button" onClick="{{create}}" disabled="{{created}}" style="min-height: 44px; padding: 0 24px; border-radius: 8px; border: 0; background: {{btnBg}}; color: #1A1A1A; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Create donations</button>
+</div>
+<section class="card" style="opacity: {{s7op}}">
+<h2 style="margin: 0; font-size: 17px">6–7 · Accountant: bank received date and QBO posting</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Received Date in CRY America Bank A/c<input class="in" type="date" value="2026-11-20" disabled="{{notCreated}}"></label>
+<span class="hint" style="flex: 1 1 260px">On or after the Bank Transfer Date (11/20/2026). Opens after donations are created.</span>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E4E1D8; border-radius: 8px">
+<table style="width: 100%; border-collapse: collapse; min-width: 820px">
+<thead><tr style="background: #FFF6CC"><th class="td">QBO deposit line · Bank of America ···4101</th><th class="td">Class (Campaign Master)</th><th class="td">Account (Platform Posting Rule)</th><th class="td" style="text-align: right">Amount</th></tr></thead>
+<tbody>
+<tr><td class="td">Donor gifts, 0243 Employee Giving</td><td class="td">Employee Giving</td><td class="td">CCF income account (to confirm)</td><td class="td" style="text-align: right">$350.00</td></tr>
+<tr><td class="td">Company matches, 0243 Employee Giving</td><td class="td">Employee Giving</td><td class="td">Corporate Matching Donations:EG Matching</td><td class="td" style="text-align: right">$425.00</td></tr>
+<tr><td class="td">Donor gifts, 0412 TC Year-end</td><td class="td">Tele-calling Year-end</td><td class="td">CCF income account (to confirm)</td><td class="td" style="text-align: right">$650.00</td></tr>
+<tr><td class="td">Company match, 0412 TC Year-end</td><td class="td">Tele-calling Year-end</td><td class="td">Corporate Matching Donations:EG Matching</td><td class="td" style="text-align: right">$500.00</td></tr>
+<tr><td class="td">Donor gift, 0311 Bay Area Gala 2026</td><td class="td">Bay Area Gala</td><td class="td">CCF income account (to confirm)</td><td class="td" style="text-align: right">$1,000.00</td></tr>
+<tr><td class="td">Company match, 0311 Bay Area Gala 2026</td><td class="td">Bay Area Gala</td><td class="td">Event Donations:Corp. Match Action Center</td><td class="td" style="text-align: right">$500.00</td></tr>
+<tr><td class="td">Platform fees: cause support $16.25 + merchant $40.50</td><td class="td">—</td><td class="td">Platform fees expense (to confirm)</td><td class="td" style="text-align: right">−$56.75</td></tr>
+<tr><td class="td"><b>Deposit total = Sent Amount</b></td><td class="td"></td><td class="td"></td><td class="td" style="text-align: right"><b>$3,368.25</b></td></tr>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: flex-end"><button type="button" disabled="{{notCreated}}" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Save date and post to QBO</button></div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1440}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { created: false }; }
+  renderVals() {
+    const c = this.state.created;
+    return {
+      created: c, notCreated: !c,
+      status: c ? 'Donations Created' : 'Ready to Create',
+      createdNote: c ? 'Created 10 donations in batch PD-2026-0142 · 2 pledges updated · 1 tele-calling credit' : 'Every row is matched and the file tallies.',
+      btnBg: c ? '#E4E1D8' : '#FFD806',
+      s5bg: c ? '#FFFFFF' : '#1A1A1A', s5fg: c ? '#1A1A1A' : '#FFFFFF',
+      s6bg: c ? '#1A1A1A' : '#FFFFFF', s6fg: c ? '#FFFFFF' : '#1A1A1A',
+      s7op: c ? '1' : '0.6',
+      create: () => this.setState({ created: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

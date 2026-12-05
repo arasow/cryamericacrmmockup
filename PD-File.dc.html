@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform disbursement — CRM file and tally</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.card{background:#FFFFFF;border-radius:12px;border:1px solid #E4E1D8;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #C9C6BD}
+.td{padding:9px 8px;border-bottom:1px solid #EEEBE3;font-size:13px;text-align:left;white-space:nowrap}
+.num{text-align:right}
+.tot{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:#FBFAF6;border:1px solid #E4E1D8;font-size:13px}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Platform Disbursements › Benevity 1AB2C3D4E5</span></div>
+<span style="font-size: 14px">Signed in as Back Office</span>
+</header>
+<main style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">CRM file and tally · Benevity 1AB2C3D4E5</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: {{chipBg}}; border: 1px solid {{chipBd}}">Status: {{status}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li class="pill">1 Disbursement ✓</li>
+<li class="pill" style="background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A">2–3 CRM file and tally</li>
+<li class="pill">4 Match donors</li>
+<li class="pill">5 Create donations</li>
+<li class="pill">6–7 Bank and QBO</li>
+</ol>
+<section class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">Get the CRM file</h2>
+<div role="group" aria-label="How to get the CRM file" style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" onClick="{{modeUpload}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #1A1A1A; background: {{uploadBg}}; font: inherit; font-size: 14px; cursor: pointer">Upload prepared file (default)</button>
+<button type="button" onClick="{{modeBuild}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #1A1A1A; background: {{buildBg}}; font: inherit; font-size: 14px; cursor: pointer">Download pre-filled file (Benevity)</button>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px">{{modeNote}}</p>
+</section>
+<section class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">3 · Tally against the Sent Amount</h2>
+<button type="button" onClick="{{toggleFail}}" style="min-height: 44px; padding: 0 14px; border-radius: 8px; border: 1px dashed #6B6B6B; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">{{toggleLabel}}</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<div class="tot"><span class="hint">Donations</span><b style="font-size: 17px">$2,000.00</b></div>
+<div class="tot"><span class="hint">+ Matches</span><b style="font-size: 17px">$1,425.00</b></div>
+<div class="tot"><span class="hint">− Cause Support Fee</span><b style="font-size: 17px">$16.25</b></div>
+<div class="tot"><span class="hint">− Merchant Fee</span><b style="font-size: 17px">$40.50</b></div>
+<div class="tot"><span class="hint">− Check Fee</span><b style="font-size: 17px">$0.00</b></div>
+<div class="tot"><span class="hint">= File net</span><b style="font-size: 17px">$3,368.25</b></div>
+<div class="tot"><span class="hint">Sent Amount</span><b style="font-size: 17px">{{sent}}</b></div>
+</div>
+<div role="status" style="padding: 12px 16px; border-radius: 8px; background: {{resBg}}; border: 1px solid {{resBd}}; color: {{resFg}}; font-size: 14px; font-weight: 600">{{result}}</div>
+<sc-if value="{{needApproval}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 14px; border-radius: 10px; border: 1px solid #E0C400; background: #FFF6CC">
+<label style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Accountant: reason for the difference (required)<input type="text" value="Round-off on platform currency conversion" style="height: 40px; box-sizing: border-box; border: 1px solid #C9C6BD; border-radius: 8px; padding: 0 12px; font: inherit; font-size: 15px; font-weight: 400"></label>
+<button type="button" onClick="{{approve}}" style="min-height: 44px; padding: 0 20px; border-radius: 8px; border: 0; background: #1A1A1A; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Approve $0.04 difference</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">Send back to Back Office</button>
+</div>
+</sc-if>
+</section>
+<section class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">CRM file rows (6)</h2>
+<span class="hint">2 donor codes from the file · 2 matched by the rules · 2 need manual identification · dummy data</span>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E4E1D8; border-radius: 8px">
+<table style="width: 100%; border-collapse: collapse; min-width: 1040px">
+<thead><tr style="background: #FFF6CC"><th class="td">Transaction</th><th class="td">Date</th><th class="td">Donor</th><th class="td">Email</th><th class="td">Company</th><th class="td">Campaign</th><th class="td num">Donation</th><th class="td num">Match</th><th class="td num">Fees</th><th class="td">Donor match</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr><td class="td">{{r.tx}}</td><td class="td">{{r.date}}</td><td class="td">{{r.name}}</td><td class="td">{{r.email}}</td><td class="td">{{r.co}}</td><td class="td">{{r.camp}}</td><td class="td num">{{r.don}}</td><td class="td num">{{r.match}}</td><td class="td num">{{r.fees}}</td><td class="td"><span style="padding: 3px 8px; border-radius: 999px; font-size: 12px; background: {{r.bg}}; border: 1px solid {{r.bd}}">{{r.res}}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p class="hint" style="margin: 0">“Not shared by donor” address fields are shown here but never written to the donor master.</p>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<a href="PD-Entry.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; color: #1A1A1A; font-size: 15px; text-decoration: none">Back</a>
+<sc-if value="{{ok}}" hint-placeholder-val="{{ true }}">
+<a href="PD-Match.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; background: #FFD806; color: #1A1A1A; font-size: 15px; font-weight: 700; text-decoration: none">Continue to donor matching (2)</a>
+</sc-if>
+<sc-if value="{{fail}}" hint-placeholder-val="{{ false }}">
+<button type="button" disabled style="min-height: 44px; padding: 0 24px; border-radius: 8px; border: 0; background: #E4E1D8; color: #4A4A4A; font: inherit; font-size: 15px; font-weight: 700">Fix the file to continue</button>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { t: 'ok', mode: 'upload', approved: false }; }
+  renderVals() {
+    const auto = { bg: '#E3F2E1', bd: '#4C8A45' }, man = { bg: '#FDEBD3', bd: '#B5651D' }, anon = { bg: '#EEEBE3', bd: '#8A8680' };
+    const rows = [
+      { tx: 'T7K2M9Q1', date: '11/08/2026', name: 'Priya Nair', email: 'priya.nair@example.com', co: 'Northwind Corp', camp: '0243 Employee Giving', don: '250.00', match: '250.00', fees: '7.50', res: 'From file → US-2019-001234', ...auto },
+      { tx: 'T7K2M9Q2', date: '11/10/2026', name: 'Daniel Brooks', email: 'd.brooks@example.org', co: 'Contoso Ltd', camp: '0412 TC Year-end', don: '500.00', match: '500.00', fees: '12.50', res: 'Email → US-2017-000876', ...auto },
+      { tx: 'T7K2M9Q3', date: '11/11/2026', name: 'Not shared by donor', email: 'Not shared by donor', co: 'Northwind Corp', camp: '0243 Employee Giving', don: '100.00', match: '100.00', fees: '3.00', res: 'Anonymous US-2009-000777', ...anon },
+      { tx: 'T7K2M9Q4', date: '11/12/2026', name: 'Meera Iyer', email: 'Not shared by donor', co: 'Fabrikam Inc', camp: '0311 Bay Area Gala 2026', don: '1,000.00', match: '500.00', fees: '30.00', res: 'Manual: name + zip, 2 found', ...man },
+      { tx: 'T7K2M9Q5', date: '11/12/2026', name: 'Arjun Rao', email: 'arjun.rao@example.net', co: 'Contoso Ltd', camp: '0412 TC Year-end', don: '150.00', match: '0.00', fees: '3.75', res: 'Manual: email not found', ...man },
+      { tx: 'T7K2M9Q6', date: '11/14/2026', name: 'Sara Kim', email: 'sara.kim@example.com', co: 'Contoso Ltd', camp: '0243 Employee Giving', don: '0.00', match: '75.00', fees: '0.00', res: 'From file → US-2021-002310', ...auto }
+    ];
+    const t = this.state.t, approved = this.state.approved, build = this.state.mode === 'build';
+    const fail = t === 'fail', cents = t === 'cents' && !approved, okish = t === 'ok' || (t === 'cents' && approved);
+    return {
+      rows, fail: !okish, ok: okish, needApproval: cents,
+      sent: fail ? '$3,378.25' : t === 'cents' ? '$3,368.29' : '$3,368.25',
+      status: fail ? 'Tally Failed' : cents ? 'Awaiting Approval' : 'Matching Donors',
+      chipBg: fail ? '#FDE7EE' : '#FFF6CC', chipBd: fail ? '#B3124F' : '#E0C400',
+      result: fail ? 'Does not tally: difference $10.00 ($1.00 or more). Nothing is processed. Fix the file and upload it again.' : cents ? 'Difference $0.04, under $1.00: the Accountant can approve it with a reason.' : t === 'cents' ? 'Difference $0.04 approved by the Accountant: Round-off on platform currency conversion.' : 'Tallies to the cent: difference $0.00.',
+      resBg: fail ? '#FDE7EE' : cents ? '#FFF6CC' : '#E3F2E1', resBd: fail ? '#B3124F' : cents ? '#E0C400' : '#4C8A45', resFg: fail ? '#7A0C36' : cents ? '#1A1A1A' : '#1F4D1A',
+      toggleLabel: t === 'ok' ? 'Show a cents difference' : t === 'cents' ? 'Show a failed tally' : 'Show a file that tallies',
+      buildBg: build ? '#FFD806' : '#FFFFFF', uploadBg: build ? '#FFFFFF' : '#FFD806',
+      modeNote: build ? 'Downloaded CRM_File_1AB2C3D4E5_prefilled.xlsx, built from the Benevity report with the Benevity column map. Add the CRM Campaign Code and Donor Code in Excel, then load it with Upload prepared file.' : 'CRM_File_1AB2C3D4E5_v1.xlsx uploaded · standard 21-column format, CRM Campaign Code and Donor Code added by the Back Office. Blank donor codes are matched by the rules. A new upload becomes version 2; both are kept.',
+      modeBuild: () => this.setState({ mode: 'build' }), modeUpload: () => this.setState({ mode: 'upload' }),
+      toggleFail: () => this.setState({ t: t === 'ok' ? 'cents' : t === 'cents' ? 'fail' : 'ok', approved: false }),
+      approve: () => this.setState({ approved: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

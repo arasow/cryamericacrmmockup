@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock gift — Accountant entry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#1A1A1A}
+.in{height:40px;box-sizing:border-box;border:1px solid #C9C6BD;border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:15px;background:#FFFFFF;color:#1A1A1A;width:100%}
+.ro{background:#F1EFE8;color:#4A4A4A;border-style:dashed}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.card{background:#FFFFFF;border-radius:12px;border:1px solid #E4E1D8;padding:22px;display:flex;flex-direction:column;gap:16px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #C9C6BD}
+.td{padding:8px;border-bottom:1px solid #EEEBE3;font-size:13px;text-align:left;vertical-align:middle}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Stock Donations › SG-2026-0031</span></div>
+<span style="font-size: 14px">Signed in as Accountant</span>
+</header>
+<main style="max-width: 1160px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">Stock gift · Rohan Mehta</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #FFF6CC; border: 1px solid #E0C400">Status: {{status}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li class="pill" style="background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A">1 Form, sale, bank (Accountant)</li>
+<li class="pill">2 Donor, campaign, pledge (Back Office)</li>
+<li class="pill">3 Stock receipt and QBO</li>
+</ol>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">From the Stock Donation Form</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label class="lb">Form Received Date<input class="in" type="date" value="2026-12-01"></label>
+<label class="lb">Received From<select class="in"><option>Stock broker</option><option>Support mailbox</option><option>Donor directly</option></select></label>
+<label class="lb">Donor Name (as on form)<input class="in" type="text" value="Rohan Mehta"></label>
+<label class="lb">Donor State<select class="in"><option>NY – New York</option><option>NJ – New Jersey</option></select></label>
+<label class="lb">Transfer Date<input class="in" type="date" value="2026-12-02"></label>
+<label class="lb">Donor's Broker<input class="in" type="text" value="Example Securities LLC"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px">All account owners signed</label>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 2px dashed #C9C6BD; border-radius: 8px; background: #FBFAF6; font: inherit; font-size: 14px; cursor: pointer">Stock_Donation_Form_SG-2026-0031.pdf · replace</button>
+<span class="hint">Phone, email and street address stay on the form only; they are not typed here.</span>
+</div>
+</section>
+<section class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-size: 17px">Securities sold (from the broker's sale report)</h2>
+<button type="button" onClick="{{addLine}}" style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ Add security</button>
+</div>
+<div style="overflow-x: auto; border: 1px solid #E4E1D8; border-radius: 8px">
+<table style="width: 100%; border-collapse: collapse; min-width: 860px">
+<thead><tr style="background: #FFF6CC"><th class="td" style="width: 30%">Company / Security Name</th><th class="td">Symbol</th><th class="td">Qty (shares)</th><th class="td">Sale Date</th><th class="td">Rate per Share</th><th class="td" style="text-align: right">Line Amount</th></tr></thead>
+<tbody>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<tr><td class="td"><input class="in" type="text" value="{{l.name}}" aria-label="Security name"></td><td class="td"><input class="in" style="width: 90px" type="text" value="{{l.sym}}" aria-label="Symbol"></td><td class="td"><input class="in" style="width: 110px" type="number" step="0.0001" value="{{l.qty}}" onChange="{{l.setQty}}" aria-label="Number of shares"></td><td class="td"><input class="in" style="width: 150px" type="date" value="2026-12-03" aria-label="Sale date"></td><td class="td"><input class="in" style="width: 130px" type="number" step="0.0001" value="{{l.rate}}" onChange="{{l.setRate}}" aria-label="Rate per share"></td><td class="td" style="text-align: right; font-weight: 700">{{l.amt}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 12px; font-size: 16px">Amount Donated (Qty × Rate) <b>{{total}}</b></div>
+</section>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">Money received in CRY America's bank</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label class="lb">Broker Fees<input class="in" type="number" step="0.01" value="{{fees}}" onChange="{{setFees}}"></label>
+<label class="lb">Amount Received in Bank<input class="in" type="number" step="0.01" value="{{recv}}" onChange="{{setRecv}}"></label>
+<label class="lb">Bank Account<select class="in"><option>Bank of America ···4101</option><option>Chase ···4102</option></select></label>
+<label class="lb">Bank Received Date<input class="in" type="date" value="2026-12-05"></label>
+</div>
+<div role="status" style="padding: 12px 16px; border-radius: 8px; background: {{chkBg}}; border: 1px solid {{chkBd}}; font-size: 14px; font-weight: 600">{{check}}</div>
+<sc-if value="{{needReason}}" hint-placeholder-val="{{ false }}">
+<label class="lb">Reason for the difference (required)<input class="in" type="text" placeholder="e.g. rounding on the broker's report"></label>
+</sc-if>
+<button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border: 2px dashed #C9C6BD; border-radius: 8px; background: #FBFAF6; font: inherit; font-size: 14px; cursor: pointer">Broker sale report · upload</button>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<button type="button" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; cursor: pointer">Save</button>
+<a href="SD-Mapping.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; background: {{sendBg}}; color: #1A1A1A; font-size: 15px; font-weight: 700; text-decoration: none">Send to Back Office</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lines: [{ name: 'Example Large Cap ETF', sym: 'XLCE', qty: 40, rate: 112.345 }, { name: 'Sample Technology Corp', sym: 'SMPT', qty: 12, rate: 205.1 }], fees: 0, recv: 6955 }; }
+  renderVals() {
+    const f = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const r2 = (n) => Math.round(n * 100) / 100;
+    const ls = this.state.lines;
+    const total = r2(ls.reduce((s, l) => s + r2((+l.qty || 0) * (+l.rate || 0)), 0));
+    const expect = r2(total - (+this.state.fees || 0));
+    const diff = r2((+this.state.recv || 0) - expect);
+    const ad = Math.abs(diff);
+    const upd = (i, k) => (e) => { const n = ls.slice(); n[i] = { ...n[i], [k]: e.target.value }; this.setState({ lines: n }); };
+    return {
+      lines: ls.map((l, i) => ({ ...l, amt: f(r2((+l.qty || 0) * (+l.rate || 0))), setQty: upd(i, 'qty'), setRate: upd(i, 'rate') })),
+      total: f(total), fees: this.state.fees, recv: this.state.recv,
+      check: ad === 0 ? 'Received ' + f(+this.state.recv || 0) + ' = Amount Donated − Broker Fees. Ready for the Back Office.' : ad < 1 ? 'Difference ' + f(ad) + ' (under $1.00): give a reason to continue.' : 'Difference ' + f(ad) + ': $1.00 or more. Check the sale report and the bank amount.',
+      chkBg: ad === 0 ? '#E3F2E1' : ad < 1 ? '#FFF6CC' : '#FDE7EE', chkBd: ad === 0 ? '#4C8A45' : ad < 1 ? '#E0C400' : '#B3124F',
+      needReason: ad > 0 && ad < 1, sendBg: ad < 1 ? '#FFD806' : '#E4E1D8',
+      status: ad < 1 ? 'Shares Sold · ready to send' : 'Shares Sold',
+      setFees: (e) => this.setState({ fees: e.target.value }), setRecv: (e) => this.setState({ recv: e.target.value }),
+      addLine: () => this.setState({ lines: ls.concat([{ name: '', sym: '', qty: 0, rate: 0 }]) })
+    };
+  }
+}
+</script>
+</body>
+</html>

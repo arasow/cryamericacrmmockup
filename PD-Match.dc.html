@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform disbursement — manual donor identification</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.card{background:#FFFFFF;border-radius:12px;border:1px solid #E4E1D8;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #C9C6BD}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid #EEEBE3}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #1A1A1A;background:#FFFFFF;font:inherit;font-size:14px;cursor:pointer}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Platform Disbursements › Benevity 1AB2C3D4E5 › Match donors</span></div>
+<span style="font-size: 14px">Signed in as Back Office</span>
+</header>
+<main style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">Manual donor identification</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #FFF6CC; border: 1px solid #E0C400">{{left}} of 2 rows left</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li class="pill">1 Disbursement ✓</li>
+<li class="pill">2–3 CRM file and tally ✓</li>
+<li class="pill" style="background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A">4 Match donors</li>
+<li class="pill">5 Create donations</li>
+<li class="pill">6–7 Bank and QBO</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<nav aria-label="Rows to identify" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="2">
+<button type="button" onClick="{{q.pick}}" style="text-align: left; padding: 14px 16px; border-radius: 10px; border: {{q.border}}; background: #FFFFFF; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 15px; font-weight: 700">{{q.name}}</span>
+<span class="hint">{{q.tx}} · ${{q.amt}} · {{q.why}}</span>
+<span style="font-size: 12px; font-weight: 600; color: {{q.stateFg}}">{{q.state}}</span>
+</button>
+</sc-for>
+</nav>
+<section class="card" style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0; font-size: 17px">From the Benevity report · {{cur.tx}}</h2>
+<div>
+<div class="kv"><span>Donor name</span><b>{{cur.name}}</b></div>
+<div class="kv"><span>Email</span><b>{{cur.email}}</b></div>
+<div class="kv"><span>Address</span><b>{{cur.addr}}</b></div>
+<div class="kv"><span>Zip</span><b>{{cur.zip}}</b></div>
+<div class="kv"><span>Company · campaign</span><b>{{cur.co}}</b></div>
+</div>
+<p class="hint" style="margin: 0">{{cur.rule}}</p>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 14px; font-weight: 700; margin-bottom: 8px">Suggestions from the donor master</legend>
+<sc-for list="{{sugg}}" as="s" hint-placeholder-count="2">
+<label style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 8px; border: 1px solid #E4E1D8; background: {{s.bg}}; min-height: 44px; cursor: pointer">
+<input type="radio" name="sugg" checked="{{s.on}}" onChange="{{s.pick}}" style="width: 18px; height: 18px">
+<span style="display: flex; flex-direction: column; gap: 2px; font-size: 14px"><b>{{s.code}} · {{s.name}}</b><span class="hint">{{s.detail}}</span></span>
+</label>
+</sc-for>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{link}}" style="min-height: 44px; padding: 0 20px; border-radius: 8px; border: 0; background: #FFD806; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Link to selected donor</button>
+<button type="button" class="btn">Search another donor</button>
+<button type="button" class="btn">Create new donor from row</button>
+<button type="button" class="btn">Use Anonymous</button>
+</div>
+<span class="hint">{{cur.after}}</span>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<a href="PD-File.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; color: #1A1A1A; font-size: 15px; text-decoration: none">Back to file</a>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<a href="PD-Create.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; background: #FFD806; color: #1A1A1A; font-size: 15px; font-weight: 700; text-decoration: none">All rows matched · continue</a>
+</sc-if>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<button type="button" disabled style="min-height: 44px; padding: 0 24px; border-radius: 8px; border: 0; background: #E4E1D8; color: #4A4A4A; font: inherit; font-size: 15px; font-weight: 700">Match every row to continue</button>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cur: 'q4', pick: { q4: 'a', q5: 'c' }, linked: {} }; }
+  renderVals() {
+    const data = {
+      q4: { tx: 'T7K2M9Q4', name: 'Meera Iyer', amt: '1,500.00', why: 'no email', email: 'Not shared by donor', addr: 'Not shared by donor (master address kept)', zip: '98052', co: 'Fabrikam Inc · 0311 Bay Area Gala 2026', rule: 'Rule 3: no email, so the CRM searched Full Name + Zip. Two donors found; a person decides.',
+        sugg: [{ id: 'a', code: 'US-2018-003377', name: 'Meera Iyer', detail: 'Redmond, WA 98052 · last gift 06/2026 · open gala pledge PL-2026-0088' }, { id: 'b', code: 'US-2022-007102', name: 'Meera S. Iyer', detail: 'Redmond, WA 98052 · last gift 01/2025' }] },
+      q5: { tx: 'T7K2M9Q5', name: 'Arjun Rao', amt: '150.00', why: 'email not found', email: 'arjun.rao@example.net', addr: '12 Elm St, Plano, TX', zip: '75024', co: 'Contoso Ltd · 0412 TC Year-end', rule: 'Rule 2 found no donor with this email, so the CRM searched Full Name + Zip. One donor found; still checked by a person.',
+        sugg: [{ id: 'c', code: 'US-2020-004455', name: 'Arjun Rao', detail: 'Plano, TX 75024 · email on file arjun.r@example.com' }] }
+    };
+    const id = this.state.cur, d = data[id], linked = this.state.linked, pick = this.state.pick;
+    const queue = ['q4', 'q5'].map((k) => ({ ...data[k], border: k === id ? '2px solid #1A1A1A' : '1px solid #E4E1D8', state: linked[k] ? 'Linked to ' + linked[k] : 'Needs a donor', stateFg: linked[k] ? '#1F4D1A' : '#8A4A10', pick: () => this.setState({ cur: k }) }));
+    const sugg = d.sugg.map((s) => ({ ...s, on: pick[id] === s.id, bg: pick[id] === s.id ? '#FFF6CC' : '#FFFFFF', pick: () => this.setState({ pick: { ...pick, [id]: s.id } }) }));
+    const n = Object.keys(linked).length;
+    return {
+      queue, sugg, cur: { ...d, after: id === 'q5' ? 'After linking, arjun.rao@example.net is added to this donor as a secondary email.' : 'After linking, the open gala pledge is offered for knock-off in the next step.' },
+      left: 2 - n, done: n === 2, notDone: n < 2,
+      link: () => { const s = d.sugg.find((x) => x.id === pick[id]); const next = { ...linked, [id]: s.code }; this.setState({ linked: next, cur: id === 'q4' && !next.q5 ? 'q5' : id }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

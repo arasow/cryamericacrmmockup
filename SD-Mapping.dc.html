@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stock gift — Back office, receipt and QBO</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#1A1A1A}
+.in{height:40px;box-sizing:border-box;border:1px solid #C9C6BD;border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:15px;background:#FFFFFF;color:#1A1A1A}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.card{background:#FFFFFF;border-radius:12px;border:1px solid #E4E1D8;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #C9C6BD}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px solid #EEEBE3}
+.td{padding:8px;border-bottom:1px solid #EEEBE3;font-size:13px;text-align:left}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Stock Donations › SG-2026-0031</span></div>
+<span style="font-size: 14px">Signed in as Back Office</span>
+</header>
+<main style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">Map stock gift SG-2026-0031</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #FFF6CC; border: 1px solid #E0C400">Status: {{status}}</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li class="pill">1 Form, sale, bank ✓</li>
+<li class="pill" style="background: {{s2bg}}; color: {{s2fg}}; border-color: #1A1A1A">2 Donor, campaign, pledge</li>
+<li class="pill" style="background: {{s3bg}}; color: {{s3fg}}">3 Stock receipt and QBO</li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<aside class="card" style="flex: 1 1 320px; min-width: 0">
+<h2 style="margin: 0; font-size: 17px">From the Accountant (read-only)</h2>
+<div>
+<div class="kv"><span>Donor as on form</span><b>Rohan Mehta, NY</b></div>
+<div class="kv"><span>Transfer date</span><b>12/02/2026</b></div>
+<div class="kv"><span>XLCE · 40 × $112.3450</span><b>$4,493.80</b></div>
+<div class="kv"><span>SMPT · 12 × $205.1000</span><b>$2,461.20</b></div>
+<div class="kv"><span>Amount Donated</span><b>$6,955.00</b></div>
+<div class="kv"><span>Received 12/05/2026</span><b>$6,955.00 · BoA ···4101</b></div>
+</div>
+<span class="hint">Attachments: stock donation form · broker sale report</span>
+</aside>
+<section class="card" style="flex: 999 1 560px; min-width: 0">
+<h2 style="margin: 0; font-size: 17px">Back office</h2>
+<label class="lb">Donor Code<input class="in" type="search" value="Rohan Mehta"></label>
+<div style="border: 1px solid #E4E1D8; border-radius: 8px; overflow: hidden; margin-top: -6px">
+<button type="button" style="width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 0; background: #FFF6CC; font: inherit; font-size: 14px; cursor: pointer">✓ <b>US-2016-002871</b> · Rohan Mehta · Brooklyn, NY · open gala pledge</button>
+<button type="button" style="width: 100%; min-height: 44px; text-align: left; padding: 8px 12px; border: 0; border-top: 1px solid #EEEBE3; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">+ New donor from the form</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label class="lb">CRM Campaign<select class="in"><option>0311 Bay Area Gala 2026</option><option>0420 New York Gala 2026</option><option>0243 Employee Giving</option></select></label>
+<label class="lb">Cause<select class="in"><option>CCF – Contribute to Child Future</option><option>Education</option></select></label>
+</div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px">
+<legend style="font-size: 13px; font-weight: 600; margin-bottom: 6px">Against Pledge</legend>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><input type="radio" name="ap" checked="{{ap}}" onChange="{{apYes}}">Yes</label>
+<label style="display: flex; gap: 8px; align-items: center; min-height: 44px"><input type="radio" name="ap" checked="{{noAp}}" onChange="{{apNo}}">No</label>
+</fieldset>
+<sc-if value="{{ap}}" hint-placeholder-val="{{ true }}">
+<div style="overflow-x: auto; border: 1px solid #E4E1D8; border-radius: 8px">
+<table style="width: 100%; border-collapse: collapse; min-width: 560px">
+<thead><tr style="background: #FFF6CC"><th class="td">Pledge</th><th class="td">Campaign</th><th class="td">Balance</th><th class="td">Apply</th><th class="td">After</th></tr></thead>
+<tbody><tr><td class="td">PL-2026-0101</td><td class="td">Bay Area Gala 2026</td><td class="td">$10,000.00</td><td class="td"><b>$6,955.00</b></td><td class="td">Partly Paid · $3,045.00 left</td></tr></tbody>
+</table>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 14px">{{note}}</span>
+<button type="button" onClick="{{create}}" disabled="{{created}}" style="min-height: 44px; padding: 0 24px; border-radius: 8px; border: 0; background: {{btnBg}}; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Create Donation</button>
+</div>
+</section>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; opacity: {{op}}">
+<section class="card" style="flex: 1 1 520px; min-width: 0">
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 17px">Stock receipt (preview)</h2><span class="hint">2026-000412-Rohan_Mehta-Stock_Donations.pdf</span></div>
+<div style="border: 1px solid #E4E1D8; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11.5px; color: #4A4A4A; border-bottom: 3px solid #FFD806; padding-bottom: 8px"><span>CRY America Inc, P.O. Box 850948, Braintree, MA 02185 · support@cryamerica.org · cryamerica.org</span><span>Page 1 of 1</span></div>
+<b style="font-size: 17px; text-align: center">Stock Donation Receipt</b>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span style="white-space: pre-line">ROHAN MEHTA
+100 EXAMPLE AVENUE
+BROOKLYN NY - 11201
+U S A</span><span>12/06/2026</span></div>
+<span>Dear ROHAN MEHTA,</span>
+<span>Thank you for your generous contribution towards our Bay Area Gala 2026.</span>
+<span>Thanks to donors like you, underprivileged children will be able to continue their education, grow up healthy, and be protected from child labor and child marriage. CRY America works to ensure children have a happy childhood, and we are grateful for your support.</span>
+<span>Received with thanks from ROHAN MEHTA, sum of USD 6955.00.</span>
+<b>FEDERAL ID No: [Federal ID]</b>
+<span>Received with thanks from ROHAN MEHTA, 40 shares XLCE stock valued at 4493.80 towards Donation on 12-02-2026.</span>
+<span>Received with thanks from ROHAN MEHTA, 12 shares SMPT stock valued at 2461.20 towards Donation on 12-02-2026.</span>
+<span style="font-weight: 600">Please consult your advisor about how the tax rules apply to your contribution.</span>
+<span>[Executive Director name]<br>Executive Director</span>
+<span style="font-size: 12px; color: #4A4A4A">In compliance with IRS Code Section 170(f)(8), this letter serves as verification that you received no goods or services from CRY, Child Rights and You America Inc, in consideration of your donations. Donations to CRY America qualify for 501c3 tax deductions. Non 501c3 contributions are not tax deductible.</span>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #4A4A4A"><span>CRY America Inc, P.O. Box 850948, Braintree, MA 02185</span><span>Donorid : US-2016-002871</span></div>
+</div>
+</section>
+<section class="card" style="flex: 1 1 400px; min-width: 0">
+<h2 style="margin: 0; font-size: 17px">Accountant: QBO posting</h2>
+<table style="width: 100%; border-collapse: collapse"><tbody>
+<tr><td class="td">Deposit · Bank of America ···4101</td><td class="td" style="text-align: right">$6,955.00</td></tr>
+<tr><td class="td">Income · Class: Bay Area Gala · Account: from cause CCF</td><td class="td" style="text-align: right">$6,955.00</td></tr>
+<tr><td class="td">Broker fees · expense</td><td class="td" style="text-align: right">$0.00</td></tr>
+</tbody></table>
+<button type="button" disabled="{{notCreated}}" style="align-self: flex-end; min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Post to QBO</button>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { ap: true, created: false }; }
+  renderVals() {
+    const { ap, created } = this.state;
+    return {
+      ap, noAp: !ap, created, notCreated: !created,
+      status: created ? 'Donation Created' : 'Pending Back Office',
+      note: created ? 'Donation 2026-000412 created · pledge updated · stock receipt queued' : 'Payment type Stock · gift date = transfer date',
+      btnBg: created ? '#E4E1D8' : '#FFD806', op: created ? '1' : '0.6',
+      s2bg: created ? '#FFFFFF' : '#1A1A1A', s2fg: created ? '#1A1A1A' : '#FFFFFF',
+      s3bg: created ? '#1A1A1A' : '#FFFFFF', s3fg: created ? '#FFFFFF' : '#1A1A1A',
+      apYes: () => this.setState({ ap: true }), apNo: () => this.setState({ ap: false }),
+      create: () => this.setState({ created: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

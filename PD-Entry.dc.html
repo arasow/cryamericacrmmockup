@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Platform disbursement — entry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#F6F5F1}
+a{color:#1A1A1A}a:hover{color:#6B6B6B}
+.lb{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#1A1A1A}
+.in{height:40px;box-sizing:border-box;border:1px solid #C9C6BD;border-radius:8px;padding:0 12px;font:inherit;font-weight:400;font-size:15px;background:#FFFFFF;color:#1A1A1A}
+.ro{background:#F1EFE8;color:#4A4A4A;border-style:dashed}
+.hint{font-size:12px;font-weight:400;color:#6B6B6B}
+.card{background:#FFFFFF;border-radius:12px;border:1px solid #E4E1D8;padding:24px;display:flex;flex-direction:column;gap:16px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid #C9C6BD}
+</style>
+</helmet>
+<div style="min-height: 100vh; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: #1A1A1A">
+<header style="background: #FFD806; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span style="font-weight: 800; font-size: 18px">CRY America · Donor CRM</span><span style="font-size: 14px">Platform Disbursements › New</span></div>
+<span style="font-size: 14px">Signed in as Back Office</span>
+</header>
+<main style="max-width: 1120px; margin: 0 auto; padding: 28px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<h1 style="margin: 0; font-size: 28px">New platform disbursement</h1>
+<span style="font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #FFF6CC; border: 1px solid #E0C400">Status: Draft</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+<li class="pill" style="background: #1A1A1A; color: #FFFFFF; border-color: #1A1A1A">1 Disbursement</li>
+<li class="pill">2–3 CRM file and tally</li>
+<li class="pill">4 Match donors</li>
+<li class="pill">5 Create donations</li>
+<li class="pill">6–7 Bank and QBO</li>
+</ol>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">Platform</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label class="lb">Platform<select class="in" onChange="{{pickPlatform}}"><sc-for list="{{platforms}}" as="p" hint-placeholder-count="3"><option value="{{p.id}}">{{p.name}}</option></sc-for></select><span class="hint">{{fidNote}}</span></label>
+<label class="lb">Disbursement From (Grantor)<select class="in"><sc-for list="{{grantors}}" as="g" hint-placeholder-count="2"><option>{{g}}</option></sc-for></select></label>
+<label class="lb">Payment Method<select class="in"><sc-for list="{{methods}}" as="m" hint-placeholder-count="1"><option>{{m}}</option></sc-for></select></label>
+<label class="lb">Bank Account Received<select class="in"><option>{{bank}}</option><option>Chase ···4102</option><option>Wells Fargo ···4103</option></select><span class="hint">Filled from the platform; change it if the money reached another bank</span></label>
+</div>
+</section>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">Disbursement details (from the platform email)</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label class="lb">Disbursement ID<input class="in" type="text" value="{{dispId}}"></label>
+<label class="lb">Disbursement Date<input class="in" type="date" value="2026-11-18"></label>
+<label class="lb">Bank Reference #<input class="in" type="text" value="05500000000012345-2026.11.20"></label>
+<label class="lb">Bank Transfer Date<input class="in" type="date" value="2026-11-20"></label>
+<label class="lb">Sent Amount (USD)<input class="in" type="text" value="$3,368.25"><span class="hint">Checked against the CRM file in step 3</span></label>
+<label class="lb">Received Date in CRY America Bank A/c<input class="in ro" type="text" value="Accountant fills from bank statement" readonly></label>
+</div>
+</section>
+<section class="card">
+<h2 style="margin: 0; font-size: 17px">Platform report and notes</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<button type="button" style="min-height: 104px; border: 2px dashed #C9C6BD; border-radius: 10px; background: #FBFAF6; font: inherit; font-size: 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px"><b>{{fileName}}</b><span class="hint">CSV, XLS or XLSX · up to 10 MB · stored encrypted, deleted 90 days after QBO posting</span></button>
+<label class="lb">Notes<textarea class="in" style="height: 104px; padding: 10px 12px; resize: vertical" placeholder="Anything the accountant should know"></textarea></label>
+</div>
+</section>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<button type="button" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; cursor: pointer">Cancel</button>
+<button type="button" style="min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid #1A1A1A; background: #FFFFFF; font: inherit; font-size: 15px; cursor: pointer">Save draft</button>
+<a href="PD-File.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; padding: 0 24px; border-radius: 8px; background: #FFD806; color: #1A1A1A; font-size: 15px; font-weight: 700; text-decoration: none">Save and continue to CRM file</a>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1020}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pid: 'ben' }; }
+  renderVals() {
+    const platforms = [
+      { id: 'ben', name: 'Benevity', grantors: ['American Online Giving Foundation', 'UK Online Giving Foundation'], methods: ['EFT'], bank: 'Bank of America ···4101', disp: '1AB2C3D4E5', file: 'Benevity_DisbursementReport_Nov2026.xlsx', fid: true },
+      { id: 'cyb', name: 'CyberGrants', grantors: ['Charities Aid Foundation America'], methods: ['EFT', 'Check'], bank: 'Bank of America ···4101', disp: 'ACH_10000001', file: 'CyberGrants_Nov2026.xlsx', fid: true },
+      { id: 'yc', name: 'YourCause', grantors: ['YourCause (Blackbaud Giving Fund)'], methods: ['EFT', 'Check'], bank: 'Chase ···4102', disp: '9700000001', file: 'YourCause_ACH_Nov2026.xlsx', fid: true },
+      { id: 'fid', name: 'Fidelity Charitable', grantors: ['Fidelity Charitable Gift Fund'], methods: ['EFT'], bank: 'Bank of America ···4101', disp: 'ACH group 4400001', file: 'Fidelity_Dec2026.xlsx', fid: true },
+      { id: 'fmp', name: 'Fidelity Marketplace (Stripe)', grantors: ['Stripe payout'], methods: ['EFT'], bank: 'Bank of America ···4101', disp: 'po_000000001', file: 'Stripe_payout.csv', fid: false }
+    ];
+    const p = platforms.find((x) => x.id === this.state.pid) || platforms[0];
+    return {
+      platforms, grantors: p.grantors, methods: p.methods, bank: p.bank, dispId: p.disp, fileName: p.file,
+      fidNote: p.fid ? 'Fiduciary: the platform sends the tax receipt; CRY America sends a thank-you only' : 'Not a fiduciary: CRY America sends the receipt',
+      pickPlatform: (e) => this.setState({ pid: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>
